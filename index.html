@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>学习工坊</title>
+<meta name="description" content="说出想学什么，AI 排好每天的计划，写图文教程，陪你动手练，到时间提醒复习。Windows 桌面软件。">
+<meta name="viewport" content="width=device-width">
+<link rel="icon" href="img/icon.png">
+<link rel="canonical" href="https://zimora-studio.github.io/study-tool/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="学习工坊：把零散的问答，变成一门学得完的课">
+<meta property="og:description" content="说出想学什么，AI 排好每天的计划，写图文教程，陪你动手练，到时间提醒复习。">
+<meta property="og:url" content="https://zimora-studio.github.io/study-tool/">
+<meta property="og:image" content="https://zimora-studio.github.io/study-tool/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="title.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"LXGW WenKai";src:url(title.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#141b18);--ink:light-dark(#1c2a25,#e3ece7);--soft:light-dark(#51625b,#a6b8af);--line:light-dark(#dbe4df,#2c3833);
+--tint:light-dark(#e4f0ea,#1b2823);--link:light-dark(#1d6a50,#8ad6b8);--card:light-dark(#fff,#2b3a33);
+--ok:light-dark(#dcf2e6,#1b3d2c);--okl:light-dark(#1a7046,#7fd3a4);--bad:light-dark(#fdecea,#3d1f1c);--badl:light-dark(#b3261e,#ff9a90);
+--board:#1f4238;--board2:#2d5649;--chalk:#f1f7f3;--dim:#b9d0c5;--yellow:#f5d469;
+--hand:"LXGW WenKai",KaiTi,STKaiti,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:60px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "PingFang SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,16px)}
+.in{max-width:1200px;margin-inline:auto}
+h1,h2,h3{font-family:var(--hand);font-weight:500;line-height:1.25;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,68px);line-height:1.15}
+h2{font-size:clamp(30px,3.7vw,46px)}
+h3{font-size:23px}
+h1 span,h2 span{display:inline-block}
+p{margin:0}
+a{color:var(--link)}
+img{display:block;max-width:100%;height:auto}
+ul{margin:0;padding:0;list-style:none}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:6px}
+.lead{font-size:18px;color:var(--soft);max-width:36em;margin-top:16px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:12px;font-weight:700;font-size:17px;text-decoration:none;background:var(--yellow);color:#1c2a25;transition:background .15s}
+.btn:hover{background:#ffe48a}
+.ghost{background:none;color:var(--chalk);box-shadow:inset 0 0 0 1.5px #6d9182}.ghost:hover{background:var(--board2)}
+.frame{border-radius:14px;overflow:hidden;box-shadow:0 1px 0 #ffffff40 inset,0 24px 60px -18px #0a1f1899,0 0 0 1px #0a1f1822}
+
+/* 黑板 */
+.board{background:var(--board);color:var(--chalk);position:relative;overflow:clip}
+.board p{color:var(--dim)}
+.board::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 45% at 78% 48%,#ffffff12,#fff0),radial-gradient(45% 40% at 8% 62%,#ffffff0d,#fff0)}
+.board>*{position:relative}
+/* 导航条固定在顶部，高 60px，要和 scroll-padding-top 一致 */
+nav{position:sticky;top:0;z-index:5;padding:8px max(5vw,16px);background:var(--board);transition:box-shadow .2s}
+nav.on{box-shadow:0 1px 0 #ffffff1f,0 8px 24px -10px #0a1f18b3}
+nav .in{display:flex;align-items:center;gap:6px 28px;width:100%}
+nav a{color:var(--chalk);text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.logo{font:500 23px/1 var(--hand);margin-right:auto;gap:10px}
+.hero{padding:clamp(48px,5.5vw,84px) max(5vw,16px) 0}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 64px;align-items:end}
+.top p{font-size:18px;max-width:30em}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.board .small{font-size:14px;margin-top:14px}
+.shot{position:relative;margin-top:clamp(36px,5vw,68px);padding-bottom:0}
+.shot .frame{border-radius:14px 14px 0 0}
+.note{position:absolute;right:4px;top:-50px;display:flex;align-items:flex-end;gap:10px;font:500 21px/1 var(--hand);color:var(--yellow)}
+.note svg{width:52px;height:44px;margin-bottom:-26px}
+
+/* 对比 */
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;margin-top:44px;align-items:stretch}
+.cmp>div{border-radius:18px;padding:28px clamp(18px,3vw,36px) 34px}
+.cmp h3{margin-bottom:20px}
+.mess{background:var(--tint)}
+.mess li{width:fit-content;max-width:84%;background:var(--card);border-radius:16px 16px 4px 16px;padding:9px 16px;margin-bottom:12px;font-size:16px}
+.mess li:nth-child(even){margin-left:auto}.mess li:nth-child(3){margin-left:14%}.mess li:last-child{margin-bottom:0}
+.order{background:var(--board);color:var(--chalk)}
+.order li{display:grid;grid-template-columns:3.4em 1fr auto;gap:12px;padding:12px 0;border-top:1px solid #42695c;align-items:center}
+.order li span:first-child{color:var(--dim);font-size:15px}
+.order li span:last-child{font-size:14px;color:var(--dim)}
+.order .done>span:nth-child(2){color:var(--dim)}
+.order .now{color:var(--yellow);font-weight:700}.order .now span{color:var(--yellow)!important}
+
+/* 功能 */
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.85fr);gap:32px clamp(32px,5vw,72px);align-items:center}
+.feat.flip{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)}
+.pts{margin-top:26px;display:grid;gap:16px}
+.pts li{padding-left:30px;position:relative;font-size:16px;color:var(--soft)}
+.pts b{display:block;color:var(--ink);font-size:17px}
+.pts li::before{content:"";position:absolute;left:2px;top:7px;width:14px;height:8px;border:solid var(--link);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.tint{background:var(--tint)}
+.wide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 64px;align-items:end;margin-bottom:40px}
+.wide .lead{margin:0}
+.langs{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;font-size:16px;font-weight:600}
+.langs li:last-child{font-weight:400;color:var(--soft)}
+.keep{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(0,1fr);gap:32px;margin-top:44px;align-items:center}
+.phone{border-radius:34px;border:9px solid #17211d;overflow:hidden;max-width:290px;justify-self:center;box-shadow:0 24px 60px -18px #0a1f1899;background:#fff}
+figcaption{font-size:15px;color:var(--soft);margin-top:14px}
+figure{margin:0}
+.keep figure:last-child{display:grid;justify-items:center;text-align:center}
+
+/* 试一题 */
+.try{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px 64px;align-items:center}
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,34px)}
+.quiz>p:first-child{font-weight:700;font-size:18px;margin-bottom:16px}
+.quiz button{display:block;width:100%;min-height:50px;margin-top:10px;padding:10px 18px;text-align:start;font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;cursor:pointer}
+.quiz button:hover:enabled{border-color:var(--link)}
+.quiz button:disabled{cursor:default}
+.quiz .r{background:var(--ok);border-color:var(--okl);font-weight:700}.quiz .w{background:var(--bad);border-color:var(--badl)}
+#why{margin-top:16px;min-height:5.2em;font-size:16px;color:var(--soft)}
+#why b{color:var(--ink)}
+#why .again{display:inline;width:auto;min-height:0;margin:0 0 0 6px;padding:0;border:0;background:none;color:var(--link);text-decoration:underline}
+
+/* 质量、服务 */
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 40px;margin-top:48px}
+.board .four p{margin-top:10px;font-size:16px}
+.four li{border-top:2px dashed #6d9182;padding-top:20px}
+.other{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px;margin-top:40px}
+.other p{margin-top:8px;color:var(--soft);font-size:16px}
+.ai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:36px 72px}
+.names{display:flex;flex-wrap:wrap;gap:12px 28px;align-content:start;font-size:clamp(18px,1.9vw,23px);font-weight:600;line-height:1.35}
+.names li:last-child{font-size:16px;font-weight:400;color:var(--soft);flex-basis:100%;margin-top:6px}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 64px}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:18px 36px 18px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:26px;width:9px;height:9px;border:solid var(--link);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+details[open] summary::after{transform:rotate(225deg);top:31px}
+details p{padding:0 36px 22px 0;color:var(--soft);max-width:42em}
+.end{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px 72px;align-items:center}
+.steps li{display:grid;grid-template-columns:52px 1fr;gap:0 14px;padding:16px 0;border-top:1px solid #42695c}
+.steps li:first-child{border:0}
+.steps i{font:500 36px/1.1 var(--hand);color:var(--yellow);grid-row:span 2}
+.steps p{font-size:16px}
+footer{background:#183329;color:#b9d0c5;font-size:14px;padding:26px max(5vw,16px)}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 28px}
+footer a{color:#dbe8e1}footer span:first-child{margin-right:auto}
+
+@media(max-width:1000px){.note{display:none}.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){
+.top,.cmp,.feat,.feat.flip,.wide,.keep,.try,.other,.ai,.faq,.end{grid-template-columns:minmax(0,1fr)}
+.feat.flip figure{order:2}
+nav a.opt{display:none}
+.shot .frame{width:155%;border-radius:12px 0 0 0}.shot{overflow:hidden;margin-right:calc(-1*max(5vw,16px))}
+}
+@media(max-width:520px){.four{grid-template-columns:minmax(0,1fr);gap:28px}.acts .btn{flex:1 1 100%;justify-content:center}.order li{grid-template-columns:3em 1fr}.order li span:last-child{display:none}.shot .frame{width:210%}}
+</style>
+</head>
+<body>
+<nav aria-label="主导航"><div class="in">
+  <a class="logo" href="#top">学习工坊</a>
+  <a class="opt" href="#lesson">功能</a>
+  <a class="opt" href="#ai">支持的 AI</a>
+  <a class="opt" href="#faq">常见问题</a>
+  <a href="#get">下载</a>
+</div></nav>
+<header class="board">
+  <div class="hero"><div class="in">
+    <div class="top">
+      <h1><span>把零散的问答，</span><span>变成一门学得完的课</span></h1>
+      <div>
+        <p>说出想学什么，AI 排好每天的计划，写图文教程，陪你动手练，到时间提醒你复习。</p>
+        <div class="acts"><a class="btn" data-get href="https://github.com/zimora-studio/study-tool-releases/releases/download/v0.2.12/study-tool-setup-0.2.12.exe">下载 Windows 版</a><a class="btn ghost" href="#lesson">看看怎么学</a></div>
+        <p class="small">Windows 10 / 11，64 位，约 130 MB</p>
+      </div>
+    </div>
+    <div class="shot">
+      <div class="note">今天学什么，打开就知道<svg viewBox="0 0 52 44" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8C22 4 38 12 39 38"/><path d="M30 30L39 39L47 28"/></svg></div>
+      <img class="frame" src="img/week.webp" width="2000" height="1250" alt="学习工坊的课程表：用 JavaScript 做番茄钟，一周的学习、练习、复习排在每一天">
+    </div>
+  </div></div>
+</header>
+
+<main>
+<section class="band"><div class="in">
+  <h2><span>直接问 AI 也能学，</span><span>难的是连起来</span></h2>
+  <p class="lead">每个问题都有答案，但先学什么、学到哪了、上次讲的在哪，都要自己记。</p>
+  <div class="cmp">
+    <div class="mess"><h3>在聊天窗口里学</h3>
+      <ul><li>帮我写一个番茄钟</li><li>setInterval 是什么意思</li><li>为什么它越走越快？</li><li>你昨天说的那个方法，再讲一遍</li><li>接下来我该学什么</li></ul></div>
+    <div class="order"><h3>在学习工坊里学</h3>
+      <ul id="plan"></ul></div>
+  </div>
+</div></section>
+
+<section class="band tint" id="lesson"><div class="in feat">
+  <div>
+    <h2><span>一课讲清一件事，</span><span>接着上一课往下讲</span></h2>
+    <ul class="pts">
+      <li><b>看得见的讲解</b>图解、能动手调的交互演示，和正文排在一起。</li>
+      <li><b>选中就能问</b>哪句没看懂，选中它直接问，答案留在这一课旁边。</li>
+      <li><b>记得前面讲过什么</b>写新课时会看前几课的摘要和你的代码，不重复，也不跳步。</li>
+    </ul>
+  </div>
+  <figure><img class="frame" src="img/lesson.webp" width="1700" height="1149" loading="lazy" alt="教程页：代码、带闹钟插图的时间轴图解，右边是针对选中文字的提问和回答"></figure>
+</div></section>
+
+<section class="band"><div class="in">
+  <div class="wide">
+    <h2><span>在教程里写代码，</span><span>点一下就看到结果</span></h2>
+    <p class="lead">每节练习的文件都已建好，改完点“运行”。网页直接显示在旁边，程序的输出和报错也在这里，报错可以一键问 AI。</p>
+  </div>
+  <figure><img class="frame" src="img/code.webp" width="1700" height="1015" loading="lazy" alt="左边是番茄钟的 JavaScript 代码，右边是正在倒计时的番茄钟网页"></figure>
+  <ul class="langs"><li>JavaScript</li><li>TypeScript</li><li>Python</li><li>Java</li><li>Go</li><li>C</li><li>C++</li><li>Rust</li><li>C#</li><li>PHP</li><li>电脑上没装的，软件帮你装好。React、Vue 项目也能跑。</li></ul>
+</div></section>
+
+<section class="band tint"><div class="in">
+  <div class="wide">
+    <h2><span>学过的，</span><span>要记得住</span></h2>
+    <p class="lead">答错的题隔几天再考，换一道同类的新题，不让你背答案。哪一课还薄弱，一眼看得到。</p>
+  </div>
+  <div class="keep">
+    <figure><img class="frame" src="img/mastery.webp" width="1500" height="1085" loading="lazy" alt="掌握情况：学完的课按薄弱、该复习、巩固中、牢固分组"><figcaption>掌握情况按测验、复习和作业的记录判断，每一课都写着依据。</figcaption></figure>
+    <figure><img class="phone" src="img/phone.webp" width="640" height="1313" loading="lazy" alt="手机上的错题复习"><figcaption>连着同一个无线网络，扫码就能在手机上复习。</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band"><div class="in try">
+  <div>
+    <h2>来一题试试</h2>
+    <p class="lead">课后测验大概是这样。考的是能不能用上，不是背定义。</p>
+  </div>
+  <div class="quiz"><p>点了三次“开始”，番茄钟越走越快，最可能是什么原因？</p><div id="opts"></div><p id="why" aria-live="polite">选一个答案。</p></div>
+</div></section>
+
+<section class="band tint"><div class="in feat flip">
+  <figure><img class="frame" src="img/explain.webp" width="1200" height="1014" loading="lazy" alt="讲一讲：学习者讲了一遍定时器，AI 标出讲对的、讲错的，并追问一个问题"></figure>
+  <div>
+    <h2><span>合上教程，</span><span>讲给 AI 听</span></h2>
+    <p class="lead">讲不下去的地方，多半就是没真懂的地方。AI 听完会指出哪句讲对了、哪句讲错了，带你回到对应的那一节，再追问一句。</p>
+  </div>
+</div></section>
+
+<section class="band board"><div class="in">
+  <h2><span>AI 会写错，</span><span>所以写完还要查</span></h2>
+  <ul class="four">
+    <li><h3>先查官方文档</h3><p>能联网时，写教程前先读相关的官方文档，正文里注明出处。</p></li>
+    <li><h3>换个身份再审一遍</h3><p>核对代码、步骤和事实，前后说法不一致的也会改。</p></li>
+    <li><h3>把测验重做一遍</h3><p>不看答案自己做，和标准答案对不上的题直接去掉。</p></li>
+    <li><h3>改了什么都能看到</h3><p>每处改动都有记录，可以撤销。你觉得哪里不对，选中就能让它核实。</p></li>
+  </ul>
+  <p style="margin-top:40px">检查能减少错误，不能保证全对。重要的内容，请再对照出处看一眼。</p>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>不只学编程</h2>
+  <ul class="other">
+    <li><h3>数学、语文、英语</h3><p>题目可以导出成 Word 试卷打印，做完拍照上传，由 AI 批改。</p></li>
+    <li><h3>画画、手工、做菜</h3><p>给出动手步骤和标准，拍下成品，AI 说说哪里做到了、下次改哪里。</p></li>
+    <li><h3>用自己的教材</h3><p>导入 PDF 和 Word，扫描版也行。计划和教程按它来，并标明在第几页。</p></li>
+  </ul>
+</div></section>
+
+<section class="band tint" id="ai"><div class="in ai">
+  <div>
+    <h2>AI 服务你来选</h2>
+    <ul class="pts">
+      <li><b>用你自己的密钥</b>AI 的费用按用量直接付给服务商，软件里能看到每天大约花了多少。</li>
+      <li><b>密钥加密存在你的电脑</b>只发给你选的那一家。</li>
+      <li><b>学习内容都在本机</b>教程、笔记和进度是你电脑里的文件，随时可以备份带走。用 AI 时，相关内容会发给你选的服务。</li>
+    </ul>
+  </div>
+  <ul class="names" id="names"></ul>
+</div></section>
+
+<section class="band" id="faq"><div class="in faq">
+  <h2>常见问题</h2>
+  <div>
+    <details open><summary>没有 AI 密钥能用吗？</summary><p>可以先试。软件里有一个三节课的示例项目，教程、演示、写代码、测验都能用。要学自己的内容，需要接上一家 AI 服务，软件会一步步告诉你去哪里拿密钥。</p></details>
+    <details><summary>怎么接上 AI？</summary><p>选一家服务商，按页面上的步骤拿到密钥，粘贴进来就行。模型可以不选，软件会挑一个常用的，测试通过才保存。</p></details>
+    <details><summary>安装时提示“未知发布者”或被拦下？</summary><p>安装包还没有购买代码签名证书，Windows 可能会提醒。请确认是从本页下载的，再点“更多信息”，选择“仍要运行”。</p></details>
+    <details><summary>落下几天怎么办？</summary><p>没做完的任务会从今天起自动重排，不会堆成一片红色的逾期。赶不上截止日期时会提醒你，由你决定加时间还是删内容。</p></details>
+    <details><summary>有 Mac 版或手机版吗？</summary><p>目前只有 Windows 版。手机可以扫码复习错题、上传作业照片。</p></details>
+    <details><summary>怎么更新？</summary><p>软件会自己检查新版本，下载并核对无误后，由你决定什么时候安装。学习内容不受影响。</p></details>
+  </div>
+</div></section>
+</main>
+
+<section class="band board" id="get"><div class="in end">
+  <div>
+    <h2><span>想学的那件事，</span><span>今天就排上</span></h2>
+    <div class="acts"><a class="btn" data-get href="https://github.com/zimora-studio/study-tool-releases/releases/download/v0.2.12/study-tool-setup-0.2.12.exe">下载 Windows 版</a><a class="btn ghost" href="https://github.com/zimora-studio/study-tool-releases/releases">所有版本</a></div>
+    <p class="small">当前版本 <span id="ver">0.2.12</span>，从 GitHub 下载</p>
+  </div>
+  <ul class="steps">
+    <li><i>一</i><h3>装好，先玩示例</h3><p>不用密钥，三节课做出一个计数器网页。</p></li>
+    <li><i>二</i><h3>接上 AI 服务</h3><p>选一家，粘贴密钥，测试通过就能用。</p></li>
+    <li><i>三</i><h3>说出想学什么</h3><p>可以先做几道摸底题，会的就不再安排。</p></li>
+  </ul>
+</div></section>
+<footer><div class="in"><span>学习工坊</span><span>界面图为示例项目</span><span>图解插图：Fluent Emoji（MIT）</span><span>标题字体：霞鹜文楷（OFL）</span></div></footer>
+
+<script>
+const nav=document.querySelector('nav'),lift=()=>nav.classList.toggle('on',scrollY>8);
+addEventListener('scroll',lift,{passive:true});lift();
+{
+const $=i=>document.getElementById(i);
+$('plan').innerHTML=[['周一','做出静态页面','学完','done'],['周二','变量和函数','学完','done'],['周三','响应按钮点击','学完','done'],['今天','用定时器做倒计时','35 分钟','now'],['周五','暂停和重新开始','30 分钟',''],['周日','第一版番茄钟','里程碑','']].map(([d,t,s,c])=>`<li class="${c}"><span>${d}</span><span>${t}</span><span>${s}</span></li>`).join('');
+$('names').innerHTML=['Claude','OpenAI','Gemini','Grok','DeepSeek','Kimi','通义千问','智谱','豆包','腾讯混元','MiniMax','阶跃星辰','百度千帆','硅基流动','OpenRouter','Ollama','LM Studio','其他兼容 OpenAI 接口的服务也能接。用 Ollama 或 LM Studio 时，模型就在你自己的电脑上跑。'].map(n=>`<li>${n}</li>`).join('');
+
+const opts=['电脑的时钟不准','每点一次都新开了一个定时器','间隔写成了 100 毫秒','页面没有刷新'],right=1;
+const show=()=>{
+  $('opts').innerHTML=opts.map((o,i)=>`<button id="o${i}">${o}</button>`).join('');
+  opts.forEach((_,i)=>$('o'+i).onclick=()=>{
+    opts.forEach((_,j)=>{const b=$('o'+j);b.disabled=true;if(j===right)b.className='r';else if(j===i)b.className='w'});
+    $('why').innerHTML=(i===right?'<b>答对了。</b>':'<b>答错了，这道题明天会再考你一次。</b>')+'每调用一次 setInterval 就多一个定时器，三个一起减，数字自然走得快。开始前先用 clearInterval 停掉旧的。<button class="again" id="again">再试一次</button>';
+    $('again').onclick=()=>{show();$('why').textContent='选一个答案。';$('o0').focus()};
+  });
+};
+show();
+
+// 有新版本时，下载按钮自动指向最新的安装包；查不到就用上面写好的
+fetch('https://api.github.com/repos/zimora-studio/study-tool-releases/releases/latest').then(r=>r.ok?r.json():null).then(r=>{
+  const f=r?.assets?.find(a=>/^study-tool-setup-[\d.]+\.exe$/.test(a.name));
+  if(!f||!f.browser_download_url.startsWith('https://github.com/zimora-studio/study-tool-releases/'))return;
+  document.querySelectorAll('[data-get]').forEach(a=>a.href=f.browser_download_url);
+  $('ver').textContent=String(r.tag_name).replace(/^v/,'');
+}).catch(()=>{});
+}
+</script>
+</body>
+</html>
